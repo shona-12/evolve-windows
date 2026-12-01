@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight,
   Check,
@@ -21,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import EnquiryForm from "@/components/enquiry-form";
 
 const navLinks = [
   ["About", "/about"],
@@ -28,47 +30,6 @@ const navLinks = [
   ["Projects", "/projects"],
   ["Products", "#products"],
   ["Contact Us", "#contact"],
-];
-
-const districts = [
-  "Ariyalur",
-  "Chengalpattu",
-  "Chennai",
-  "Coimbatore",
-  "Cuddalore",
-  "Dharmapuri",
-  "Dindigul",
-  "Erode",
-  "Kallakurichi",
-  "Kancheepuram",
-  "Kanniyakumari",
-  "Karur",
-  "Krishnagiri",
-  "Madurai",
-  "Mayiladuthurai",
-  "Nagapattinam",
-  "Namakkal",
-  "Nilgiris",
-  "Perambalur",
-  "Pudukkottai",
-  "Ramanathapuram",
-  "Ranipet",
-  "Salem",
-  "Sivaganga",
-  "Tenkasi",
-  "Thanjavur",
-  "Theni",
-  "Thoothukudi",
-  "Tiruvarur",
-  "Tiruchirappalli",
-  "Tirunelveli",
-  "Tirupathur",
-  "Tiruppur",
-  "Tiruvallur",
-  "Tiruvannamalai",
-  "Vellore",
-  "Viluppuram",
-  "Virudhunagar",
 ];
 
 const products = [
@@ -241,7 +202,7 @@ export default function Home() {
       <header className="sticky top-0 z-40 border-b border-[#D8CBB8]/60 bg-[#F5F2EB]/95 backdrop-blur-xl">
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
           <a href="#" className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center border border-amber-700 text-lg font-light text-amber-700">E</span>
+            <Image src="/evolve-window-mark.svg" alt="" width={44} height={44} aria-hidden="true" />
             <span className="max-w-40 leading-tight">
               <strong className="block text-sm tracking-[0.16em]">EVOLVE</strong>
               <span className="block text-[10px] tracking-[0.12em] text-stone-500">uPVC WINDOWS + DOORS</span>
@@ -310,26 +271,7 @@ export default function Home() {
           </div>
           <div className="relative min-h-[520px] bg-transparent lg:min-h-full">
             <div className="absolute inset-y-0 right-0 flex w-full items-center justify-end p-5 sm:p-8">
-              <form id="contact" onSubmit={(e) => { e.preventDefault(); window.open(whatsappHref, "_blank"); }} className="w-full max-w-[390px] bg-white p-6 shadow-[0_24px_70px_rgba(41,42,39,.28)] sm:p-8">
-                <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#9B8063]">Free consultation</p>
-                <h2 className="mt-2 text-3xl font-medium text-[#292A27]">Request an Enquiry</h2>
-                <p className="mt-2 text-sm leading-6 text-stone-500">Tell us about your project. Our team will contact you.</p>
-                <div className="mt-6 space-y-3">
-                  <Field label="Full Name" placeholder="Your name" />
-                  <Field label="Mobile Number" placeholder="+91 00000 00000" inputMode="tel" />
-                  <label className="block">
-                    <span className="mb-2 block text-[10px] font-bold uppercase tracking-wider text-stone-500">City</span>
-                    <select required defaultValue="" className="h-12 w-full border border-stone-200 bg-[#FAFAF9] px-4 text-sm outline-none transition focus:border-[#9B8063]">
-                      <option value="">Select your city</option>
-                      {districts.map((district) => <option key={district}>{district}</option>)}
-                      <option>Others</option>
-                    </select>
-                  </label>
-                </div>
-                <button className="mt-5 flex h-12 w-full items-center justify-center gap-2 bg-[#292A27] text-sm font-semibold text-white transition duration-300 hover:bg-[#9B8063]">
-                  Submit Enquiry <ArrowRight className="h-4 w-4" />
-                </button>
-              </form>
+              <EnquiryForm />
             </div>
           </div>
         </div>
@@ -542,7 +484,10 @@ export default function Home() {
       <footer className="border-t border-white/10 bg-[#292A27] px-5 py-14 text-[#F5F2EB] lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 xl:grid-cols-4">
           <div>
-            <p className="text-lg font-semibold tracking-[0.18em]">EVOLVE</p>
+            <div className="flex items-center gap-3">
+              <Image src="/evolve-window-mark.svg" alt="" width={36} height={36} aria-hidden="true" />
+              <p className="text-lg font-semibold tracking-[0.18em]">EVOLVE</p>
+            </div>
             <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-[#D8CBB8]">uPVC Windows + Doors</p>
             <p className="mt-6 max-w-md text-sm leading-7 text-stone-300">Precision fenestration for refined spaces, everyday comfort and lasting performance.</p>
           </div>
@@ -587,6 +532,16 @@ export default function Home() {
             </ul>
           </div>
         </div>
+        <div className="mx-auto mt-10 flex max-w-7xl justify-end border-t border-white/10 pt-5">
+          <Link
+            href="/admin"
+            aria-label="Admin sign in"
+            title="Admin sign in"
+            className="grid h-8 w-8 place-items-center rounded-full border border-[#D8CBB8]/60 font-serif text-sm font-semibold text-[#D8CBB8] transition hover:border-[#E0C27A] hover:text-[#E0C27A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E0C27A]"
+          >
+            E
+          </Link>
+        </div>
       </footer>
 
       <div className="fixed bottom-0 left-0 right-0 z-50 grid grid-cols-2 gap-px bg-white p-2 shadow-[0_-8px_30px_rgba(28,25,23,.12)] md:hidden">
@@ -596,7 +551,6 @@ export default function Home() {
     </main>
   );
 }
-
 function ProductVisual({ category, title }: { category: string; title: string }) {
   const isDoor = category === "Door";
   const isFold = title.includes("Fold");
@@ -687,14 +641,5 @@ function ProductCollection({ id, title, eyebrow, items, compact = false, highlig
         ))}
       </div>
     </div>
-  );
-}
-
-function Field({ label, placeholder, inputMode }: { label: string; placeholder: string; inputMode?: "text" | "tel" | "numeric" }) {
-  return (
-    <label className="block">
-      <span className="mb-2 block text-xs font-bold uppercase tracking-wider text-stone-500">{label}</span>
-      <input type="text" inputMode={inputMode} placeholder={placeholder} className="h-14 w-full rounded-sm border border-stone-200 bg-[#FAFAF9] px-4 text-sm outline-none transition focus:border-amber-600 focus:ring-2 focus:ring-amber-100" />
-    </label>
   );
 }

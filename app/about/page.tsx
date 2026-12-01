@@ -100,9 +100,7 @@ export default function AboutPage() {
       <header className="sticky top-0 z-40 border-b border-[#D8CBB8]/60 bg-[#F5F2EB]/95 backdrop-blur-xl">
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
           <Link href="/" className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center border border-amber-700 text-lg font-light text-amber-700">
-              E
-            </span>
+            <Image src="/evolve-window-mark.svg" alt="" width={44} height={44} aria-hidden="true" />
             <span className="max-w-40 leading-tight">
               <strong className="block text-sm tracking-[0.16em]">EVOLVE</strong>
               <span className="block text-[10px] tracking-[0.12em] text-stone-500">
@@ -220,7 +218,10 @@ export default function AboutPage() {
       <footer className="border-t border-white/10 bg-[#292A27] px-5 py-14 text-[#F5F2EB] lg:px-8">
         <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 xl:grid-cols-4">
           <div>
-            <p className="text-lg font-semibold tracking-[0.18em]">EVOLVE</p>
+            <div className="flex items-center gap-3">
+              <Image src="/evolve-window-mark.svg" alt="" width={36} height={36} aria-hidden="true" />
+              <p className="text-lg font-semibold tracking-[0.18em]">EVOLVE</p>
+            </div>
             <p className="mt-2 text-[10px] uppercase tracking-[0.16em] text-[#D8CBB8]">
               uPVC Windows + Doors
             </p>

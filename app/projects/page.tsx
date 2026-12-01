@@ -3,11 +3,22 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const projects = [
-  { image: "/projects/residential-upvc-01.png", title: "uPVC patio doors and windows" },
-  { image: "/projects/residential-upvc-02.png", title: "uPVC exterior casement windows" },
-  { image: "/projects/residential-upvc-03.png", title: "uPVC sliding doors opening to a patio" },
-  { image: "/projects/residential-upvc-04.png", title: "Wide uPVC living room windows" },
-  { image: "/projects/residential-upvc-05.png", title: "Modern home with expansive glazing" },
+  { image: "/projects/installed-project-01.jpeg", title: "Openable uPVC window installation" },
+  { image: "/projects/installed-project-02.jpeg", title: "Custom uPVC window and doorway installation" },
+  { image: "/projects/installed-project-03.jpeg", title: "Modern uPVC window and door installation" },
+  { image: "/projects/installed-project-04.jpeg", title: "Multi-storey residential uPVC glazing" },
+  { image: "/projects/installed-project-05.jpeg", title: "uPVC sliding door installation" },
+  { image: "/projects/installed-project-06.jpeg", title: "uPVC balcony door installation" },
+  { image: "/projects/installed-project-07.jpeg", title: "Large uPVC sliding door installation" },
+  { image: "/projects/installed-project-08.jpeg", title: "Openable uPVC door installation" },
+  { image: "/projects/installed-project-09.jpeg", title: "Residential uPVC windows and doors" },
+  { image: "/projects/installed-project-10.jpeg", title: "Openable uPVC door in a residential setting" },
+  { image: "/projects/installed-project-11.jpeg", title: "uPVC sliding windows on a balcony" },
+  { image: "/projects/installed-project-12.jpeg", title: "Framed uPVC window installation" },
+  { image: "/projects/installed-project-13.jpeg", title: "uPVC window with mesh panels" },
+  { image: "/projects/installed-project-14.jpeg", title: "Modern building with uPVC glazing" },
+  { image: "/projects/installed-project-15.jpeg", title: "uPVC window with exterior view" },
+  { image: "/projects/installed-project-16.jpeg", title: "Kitchen uPVC window installation" },
 ];
 
 const projectNavigation = [
@@ -38,7 +49,7 @@ export default function ProjectsPage() {
       <header className="sticky top-0 z-40 border-b border-[#D8CBB8]/60 bg-[#F5F2EB]/95 backdrop-blur-xl">
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-8">
           <Link href="/" className="flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center border border-amber-700 text-lg font-light text-amber-700">E</span>
+            <Image src="/evolve-window-mark.svg" alt="" width={44} height={44} aria-hidden="true" />
             <span className="max-w-40 leading-tight">
               <strong className="block text-sm tracking-[0.16em]">EVOLVE</strong>
               <span className="block text-[10px] tracking-[0.12em] text-stone-500">uPVC WINDOWS + DOORS</span>
@@ -72,16 +83,33 @@ export default function ProjectsPage() {
         </nav>
       </header>
 
-      <section className="px-5 py-14 lg:px-8 lg:py-20">
+      <section className="px-5 py-8 lg:px-8 lg:py-10">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[.25em] text-[#A7792D]">Project inspiration</p>
-              <h1 className="mt-3 font-serif text-4xl font-medium tracking-[-.025em] text-[#292A27] sm:text-5xl">Spaces shaped around you</h1>
+          <div
+            className="relative isolate mb-6 min-h-[190px] overflow-hidden rounded-[28px] border border-[#6F5537] bg-[#292A27] shadow-[0_18px_50px_rgba(73,53,32,0.16)] sm:mb-8 lg:min-h-[210px]"
+          >
+            <div aria-hidden="true" className="collection-hero-image collection-hero-image-first" style={{ backgroundImage: "url('/product-pdf/image-5-1.png')" }} />
+            <div aria-hidden="true" className="collection-hero-image collection-hero-image-second" style={{ backgroundImage: "url('/product-pdf/image-11-1.png')" }} />
+            <div aria-hidden="true" className="collection-hero-image collection-hero-image-third" style={{ backgroundImage: "url('/product-pdf/image-7-1.png')" }} />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 z-[1]"
+              style={{ background: "linear-gradient(90deg, rgba(20,18,14,.82) 0%, rgba(20,18,14,.64) 58%, rgba(20,18,14,.28) 100%)" }}
+            />
+            <div className="relative z-10 flex min-h-[190px] flex-col justify-center p-7 sm:p-9 lg:min-h-[210px]">
+              <div>
+                <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[.25em] text-[#F0DBA6]">
+                  <span className="h-px w-8 bg-[#F0DBA6]" />
+                  Projects
+                </p>
+                <h1 className="mt-4 max-w-3xl font-serif text-4xl font-medium leading-[1.05] tracking-[-.025em] text-white sm:text-5xl">
+                  Spaces designed around you
+                </h1>
+              </div>
+              <p className="mt-5 max-w-3xl text-sm leading-6 text-[#F8F1E7]">
+                A curated collection of residential uPVC windows and doors, thoughtfully installed to complement modern homes and apartments.
+              </p>
             </div>
-            <p className="max-w-xl text-sm leading-6 text-stone-600">
-              Residential uPVC windows and doors shown installed in home settings. These are visual references, not verified Evolve customer installations.
-            </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, index) => (
@@ -105,7 +133,10 @@ export default function ProjectsPage() {
       <footer className="border-t border-white/10 bg-[#292A27] px-5 py-8 text-[#F5F2EB] lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-semibold tracking-[0.16em]">EVOLVE</p>
+            <div className="flex items-center gap-3">
+              <Image src="/evolve-window-mark.svg" alt="" width={36} height={36} aria-hidden="true" />
+              <p className="text-sm font-semibold tracking-[0.16em]">EVOLVE</p>
+            </div>
             <p className="mt-1 text-xs text-stone-300">uPVC Windows + Doors</p>
           </div>
           <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-[#E0C27A] transition hover:text-white">

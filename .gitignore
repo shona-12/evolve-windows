@@ -19,6 +19,7 @@
 
 # production
 /build
+/data/enquiries/
 
 # misc
 .DS_Store
